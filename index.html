@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>Junaid and Fatima Walima</title>
+<meta name="claude:search" content="A digital Walima (wedding reception) invitation card. Guests see a cover with the couple's initials and a hadith about marriage, tap to open it, then read the hosts' invitation, a verse from the Quran, event timing and venue as a short list, a Google Maps link and RSVP contacts. Dark teal and ivory with brass details. Also called an e-card or wedding invite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+/* Layout: a dark teal cover with initials and hadith lifts away to reveal one ivory column, centered, made for a phone held upright. */
+:root {
+  --ink: #12292b;
+  --ink-soft: #1d3d3f;
+  --ivory: #f7f1e4;
+  --paper: #fbf7ee;
+  --brass: #b08a4e;
+  --brass-light: #dcc08c;
+  --plum: #6b2d40;
+  --text: #1e2b2c;
+  --muted: #566464;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body.locked { overflow: hidden; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* ---------- Cover ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(220,192,140,.16), transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, rgba(220,192,140,.10), transparent 70%),
+    var(--ink);
+  color: var(--ivory);
+  transition: transform .95s cubic-bezier(.7,0,.2,1), opacity .7s ease .2s;
+}
+.cover.open { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.cover-inner {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.cover-card {
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  border: 1px solid rgba(220,192,140,.55);
+  outline: 1px solid rgba(220,192,140,.25);
+  outline-offset: 6px;
+  padding: 32px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.star { width: 44px; height: 44px; color: var(--brass-light); }
+.initials {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(76px, 24vw, 108px);
+  line-height: 1;
+  color: var(--brass-light);
+  display: flex;
+  align-items: baseline;
+  gap: .12em;
+}
+.initials .amp { font-size: .5em; color: var(--ivory); opacity: .8; }
+.cover-label {
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+.rule { width: 64px; height: 1px; background: rgba(220,192,140,.6); border: 0; margin: 0; }
+.hadith-ar {
+  font-family: var(--font-arabic);
+  font-size: 22px;
+  line-height: 2;
+  direction: rtl;
+  color: var(--ivory);
+}
+.hadith-en {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: rgba(247,241,228,.92);
+}
+.hadith-src { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-light); }
+.open-btn {
+  margin-top: 4px;
+  appearance: none;
+  border: 1px solid var(--brass-light);
+  background: transparent;
+  color: var(--ivory);
+  font: 500 14px/1 var(--font-body);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  min-height: 48px;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.open-btn:hover { background: var(--brass-light); color: var(--ink); }
+.open-btn:focus-visible, .map-btn:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+
+/* ---------- Invitation ---------- */
+.sheet {
+  max-width: 520px;
+  margin: 0 auto;
+  padding-block: calc(48px + env(safe-area-inset-top, 0px)) calc(56px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+.sheet .star { color: var(--brass); }
+.welcome { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hosts { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.2; }
+.lead { color: var(--muted); max-width: 34ch; }
+.names { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.names h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 11vw, 52px);
+  line-height: 1.08;
+}
+.names .and {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--brass);
+  line-height: 1.2;
+}
+.note { max-width: 36ch; color: var(--muted); }
+.divider { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 320px; color: var(--brass); }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .55; }
+.divider i { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+
+.verse { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.verse-ar { font-family: var(--font-arabic); font-size: 24px; line-height: 2.05; direction: rtl; }
+.verse-en { font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.5; max-width: 38ch; }
+.verse-src { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--plum); }
+
+.block { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.block h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.details { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 360px; text-align: left; display: flex; flex-direction: column; }
+.details li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  column-gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(176,138,78,.35);
+}
+.details li:first-child { border-top: 1px solid rgba(176,138,78,.35); }
+.details li::before {
+  content: "";
+  width: 7px; height: 7px;
+  background: var(--brass);
+  transform: rotate(45deg);
+  margin-top: 9px;
+  margin-left: 3px;
+}
+.details .k { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--plum); line-height: 1.6; }
+.details .v { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.25; grid-column: 2; }
+.details .s { grid-column: 2; font-size: 14px; color: var(--muted); }
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 26px;
+  background: var(--ink);
+  color: var(--ivory);
+  text-decoration: none;
+  font: 500 14px/1 var(--font-body);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: background .25s;
+}
+.map-btn:hover { background: var(--plum); }
+.map-btn:focus-visible { outline-color: var(--plum); }
+.map-note { font-size: 14px; color: var(--muted); max-width: 34ch; }
+
+.rsvp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rsvp { gap: 18px; }
+.rsvp li { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.25; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rsvp .tel { font-family: var(--font-body); font-size: 17px; font-weight: 500; letter-spacing: .06em; color: var(--plum); text-decoration: none; font-variant-numeric: tabular-nums; }
+.rsvp .tel:hover { text-decoration: underline; }
+
+.closing { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.closing .big { font-family: var(--font-display); font-style: italic; font-size: 26px; line-height: 1.3; max-width: 22ch; }
+.closing .from { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--plum); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover, .open-btn, .map-btn { transition: none; }
+}
+</style>
+
+<noscript><style>.cover { display: none; }</style></noscript>
+
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <rect x="10" y="10" width="28" height="28"/>
+      <rect x="10" y="10" width="28" height="28" transform="rotate(45 24 24)"/>
+      <circle cx="24" cy="24" r="5"/>
+    </g>
+  </symbol>
+</svg>
+
+<section class="cover" id="cover" aria-label="Invitation cover">
+  <div class="cover-inner">
+    <div class="cover-card">
+      <svg class="star" aria-hidden="true"><use href="#star"/></svg>
+      <div class="initials" aria-label="J and F"><span>J</span><span class="amp">&amp;</span><span>F</span></div>
+      <p class="cover-label">Walima invitation</p>
+      <hr class="rule">
+      <p class="hadith-ar" lang="ar" dir="rtl">النِّكَاحُ مِنْ سُنَّتِي فَمَنْ لَمْ يَعْمَلْ بِسُنَّتِي فَلَيْسَ مِنِّي وَتَزَوَّجُوا فَإِنِّي مُكَاثِرٌ بِكُمُ الأُمَمَ</p>
+      <p class="hadith-en">“Marriage is part of my sunnah, and whoever does not follow my sunnah has nothing to do with me. Get married, for I am heartened by your great numbers before the nations (of other Prophets).”</p>
+      <p class="hadith-src">Sunan Ibn Majah</p>
+      <button class="open-btn" id="openBtn" type="button">Open invitation</button>
+    </div>
+  </div>
+</section>
+
+<main class="sheet" id="invite">
+  <div class="welcome">
+    <svg class="star" aria-hidden="true"><use href="#star"/></svg>
+    <p class="eyebrow">With joy and gratitude</p>
+    <p class="hosts">Ms Safina Saeed and Family</p>
+    <p class="lead">warmly invite you to celebrate the Walima of</p>
+  </div>
+
+  <div class="names">
+    <h1 id="invTitle" tabindex="-1">Junaid Ahmad Butt</h1>
+    <span class="and">&amp;</span>
+    <h1>Fatima Imran</h1>
+  </div>
+
+  <p class="note">It would be our joy to welcome you. Your presence and your prayers would mean a great deal to us on this special evening.</p>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+
+  <div class="verse">
+    <p class="verse-ar" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+    <p class="verse-en">“And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.”</p>
+    <p class="verse-src">Surah Ar-Rum · 30:21</p>
+  </div>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+
+  <section class="block" aria-labelledby="detailsH">
+    <h2 id="detailsH">Event details</h2>
+    <ul class="details">
+      <li><span class="k">Event</span><span class="v">Walima</span></li>
+      <li><span class="k">Date</span><span class="v">Thursday, 31 December 2026</span></li>
+      <li><span class="k">Time</span><span class="v">6:00 PM to 10:00 PM</span></li>
+      <li><span class="k">Venue</span><span class="v">Grand Millennium Hotel</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="mapH">
+    <h2 id="mapH">Venue location</h2>
+    <a class="map-btn" href="https://maps.app.goo.gl/hKXnYSn4dWvbZb8b9?g_st=ac" target="_blank" rel="noopener">Open in Google Maps</a>
+    <p class="map-note">Please use this link to find the venue, so you arrive at the right place.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+
+  <section class="block" aria-labelledby="rsvpH">
+    <h2 id="rsvpH">R.S.V.P</h2>
+    <p class="note">If you are unable to find the venue, or need any help, please contact</p>
+    <ul class="rsvp">
+      <li>Mr and Mrs Muhammad Nawaz Jan<a class="tel" href="tel:+923232020222">+92 323 2020222</a></li>
+      <li>Mr and Mrs Umair Naeem Butt<a class="tel" href="tel:+923204870717">+92 320 4870717</a></li>
+    </ul>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+
+  <section class="closing">
+    <p class="big">We cannot wait to celebrate with you.</p>
+    <p class="from">Ms Safina Saeed and Family</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var cover = document.getElementById('cover');
+  var btn = document.getElementById('openBtn');
+  var title = document.getElementById('invTitle');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('locked');
+  btn.focus({ preventScroll: true });
+  btn.addEventListener('click', function () {
+    cover.classList.add('open');
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+    setTimeout(function () {
+      cover.hidden = true;
+      title.focus({ preventScroll: true });
+    }, reduce ? 0 : 1000);
+  });
+})();
+</script>
+</body></html>
